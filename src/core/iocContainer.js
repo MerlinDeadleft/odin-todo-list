@@ -16,12 +16,12 @@ class IocContainer {
         this.#transientServices.set(type, implementation);
     }
 
-    resolveDependencies(type) {
+    resolveDependencies(type, ...customData) {
         if(this.#singletonServices.has(type)) {
             return this.#resolveSingleton(type);
         }
 
-        return this.#resolveTransient(type);
+        return this.#resolveTransient(type, customData);
     }
 
     #resolveSingleton(type) {
@@ -40,20 +40,22 @@ class IocContainer {
         return instance;
     }
 
-    #resolveTransient(type) {
+    #resolveTransient(type, customData) {
         const implementation = this.#transientServices.get(type);
         if(!implementation) {
             throw new Error(`Dependency ${type.name} is not registered!`);
         }
 
-        return this.#createInstance(implementation);
+        return this.#createInstance(implementation, customData);
     }
 
-    #createInstance(implementation) {
+    #createInstance(implementation, customData = []) {
         const dependencies = implementation.dependencies || [];
         const resolvedDependencies = dependencies.map(dependency => this.resolveDependencies(dependency));
 
-        return new implementation(...resolvedDependencies);
+        const allArgs = [...customData, ...resolvedDependencies];
+
+        return new implementation(...allArgs);
     }
 }
 
