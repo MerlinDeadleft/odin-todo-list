@@ -32,8 +32,8 @@ class ModalDialogService {
     }
 
     //TODO: better define Modal interface
-    showModal(viewClass, closedBy) {
-        const modal = this.#modalFactory.createModal(viewClass, closedBy);
+    showModal(viewClass, closedBy, ...customData) {
+        const modal = this.#modalFactory.createModal(viewClass, closedBy, customData);
         const main = document.querySelector("main");
         main.appendChild(modal.dialog);
         const removeOnCloseModal = modal.onCloseDialog.addEventListener(() => this.#handleCloseModal(modal, removeOnCloseModal));

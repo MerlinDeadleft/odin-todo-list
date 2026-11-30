@@ -46,7 +46,7 @@ class IocContainer {
             throw new Error(`Dependency ${type.name} is not registered!`);
         }
 
-        return this.#createInstance(implementation, ...customData);
+        return this.#createInstance(implementation, customData);
     }
 
     #createInstance(implementation, customData = []) {

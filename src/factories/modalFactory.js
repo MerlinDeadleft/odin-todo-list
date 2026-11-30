@@ -13,7 +13,10 @@ class ModalFactory {
         this.#iocContainer = iocContainer;
     }
 
-    createModal(controller, closedBy) {
+    /**
+     * @param {any[]} customData
+     */
+    createModal(controller, closedBy, customData) {
         if(!(controller.prototype instanceof ControllerBase)) {
             throw new Error(`${controller.name} is not extended from ControllerBase!`);
         }
@@ -29,7 +32,7 @@ class ModalFactory {
         /** @type{ControllerBase} */
         let controllerInstance;
         if(controller) {
-            controllerInstance = this.#iocContainer.resolveDependencies(controller);
+            controllerInstance = this.#iocContainer.resolveDependencies(controller, ...customData);
             dialog.appendChild(controllerInstance.view.render());
             dialog.id = `${controller.name}-modal`;
         }
