@@ -27,8 +27,7 @@ class MainViewFactory {
                 //create upcoming controller;
                 break;
             case ViewTypes.PROJECT:
-                const projectController = this.#iocContainer.resolveDependencies(ProjectController);
-                projectController.setProjectData(data);
+                const projectController = this.#iocContainer.resolveDependencies(ProjectController, data);
                 return projectController;
             default:
                 break;

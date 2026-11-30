@@ -83,7 +83,7 @@ class ProjectView extends ViewBase {
     }
 
     #handleProjectSettingsClicked() {
-        this.onProjectSettingsClicked.dispatchEvent(this.#projectModel.id);
+        this.onProjectSettingsClicked.dispatchEvent();
     }
 }
 
