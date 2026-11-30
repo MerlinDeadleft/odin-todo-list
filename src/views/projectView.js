@@ -8,14 +8,13 @@ import { createMaskedIconImage } from "src/utils/helperFunctions.js";
 import { EventDispatcher } from "src/core/eventDispatcher.js";
 
 class ProjectView extends ViewBase {
+    onProjectSettingsClicked = new EventDispatcher();
 
     /** @type{Project} */
     #projectModel;
 
     /** @type{HTMLElement} */
     #projectSettingsButton;
-
-    onProjectSettingsClicked = new EventDispatcher();
 
     setViewData(project) {
         this.#projectModel = project;
