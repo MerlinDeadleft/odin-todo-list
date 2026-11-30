@@ -1,9 +1,11 @@
 import { EventDispatcher } from "src/core/eventDispatcher.js";
 import { ModalFactory } from "src/factories/modalFactory.js";
+import { ControllerBase } from "src/controllers/controllerBase.js";
 
 class Modal {
     /** @type{HTMLDialogElement} */
     dialog;
+    /** @type{ControllerBase} */
     controller;
 
     /** @type{EventDispatcher} */
@@ -14,6 +16,11 @@ class Modal {
         this.controller = controller;
 
         this.dialog.addEventListener("close", () => this.#handleCloseDialog());
+        this.controller.onClose.addEventListener(() => this.#handleCloseDialog());
+    }
+
+    close() {
+        this.dialog.close();
     }
 
     #handleCloseDialog() {
