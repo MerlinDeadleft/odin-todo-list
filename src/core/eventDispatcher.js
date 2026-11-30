@@ -20,7 +20,7 @@ class EventDispatcher {
             try {
                 handler(...payload);
             } catch(error) {
-                console.error("An event listener threw an error during execution: ", error);
+                console.error("An event listener threw an error during execution:\n", error);
             }
         })
     }
