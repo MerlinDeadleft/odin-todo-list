@@ -65,3 +65,16 @@ dialog::backdrop {
     background-color: var(--color-modal-btn-secondary-active);
     transform: scale(0.95);
 }
+
+.modal form {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 10px;
+    margin-bottom: 20px;
+}
+
+.form-button-container {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+}

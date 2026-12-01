@@ -1,3 +1,4 @@
+import "src/css/modalBase.css";
 import { EventDispatcher } from "src/core/eventDispatcher.js";
 import { ViewBase } from "../viewBase.js";
 import { ButtonTypes } from "src/utils/enums.js";
@@ -23,6 +24,7 @@ class ProjectSettingsView extends ViewBase {
         container.appendChild(form);
 
         const buttonContainer = document.createElement("div");
+        buttonContainer.classList.add("form-button-container");
         container.appendChild(buttonContainer);
 
         const saveButton = document.createElement("button");

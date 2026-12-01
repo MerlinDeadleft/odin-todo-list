@@ -1,4 +1,4 @@
-import "./addProjectView.css";
+import "src/css/modalBase.css";
 import { ButtonTypes } from "src/utils/enums.js";
 import { EventDispatcher } from "src/core/eventDispatcher.js";
 import { ViewBase } from "src/views/viewBase.js";
@@ -18,6 +18,7 @@ class AddProjectView extends ViewBase {
         container.appendChild(form);
 
         const buttonContainer = document.createElement("div");
+        buttonContainer.classList.add("form-button-container");
         container.appendChild(buttonContainer);
 
         const createButton = document.createElement("button");
