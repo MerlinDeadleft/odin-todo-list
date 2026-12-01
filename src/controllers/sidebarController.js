@@ -31,6 +31,7 @@ class SidebarController extends ControllerBase {
         }
 
         this.#messagingService.susbscribe(MessageType.ADD_PROJECT, projectId => this.#handleProjectAdded(projectId));
+        this.#messagingService.susbscribe(MessageType.UPDATE_PROJECT_SETTINGS, projectId => this.#handleProjectSettingsUpdated(projectId));
         
         this.view.onAddProjectButtonClicked.addEventListener(() => this.#handleAddProjectButtonClicked());
         this.view.onChangeViewClicked.addEventListener((viewType, projectId) => this.#handleChangeViewClicked(viewType, projectId))
@@ -51,6 +52,11 @@ class SidebarController extends ControllerBase {
 
     #handleChangeViewClicked(viewType, projectId) {
         this.#messagingService.publishMessage(MessageType.CHANGE_VIEW, viewType, projectId);
+    }
+
+    #handleProjectSettingsUpdated(projectId) {
+        const project = this.#projectsModel.getProjectById(projectId);
+        this.view.updateProjectButtonText(project);
     }
 }
 

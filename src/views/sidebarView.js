@@ -46,14 +46,24 @@ class SidebarView {
         projectButton.setAttribute("title", project.title);
 
         const icon = createMaskedIconImage(CheckboxBlankIcon, 50);
-        
         projectButton.appendChild(icon);
-        projectButton.append(project.title);
+        
+        const title = document.createElement("span");
+        title.textContent = project.title;
+        projectButton.appendChild(title);
         projectButtonContainer.appendChild(projectButton);
 
         if(autoSelect) {
             projectButton.click();
         }
+    }
+
+    /**
+     * @param {Project} project 
+     */
+    updateProjectButtonText(project) {
+        const projectButtonText = this.#sidebar.querySelector(`[data-project-id="${project.id}"] span`);
+        projectButtonText.textContent = project.title;
     }
 
     /**
