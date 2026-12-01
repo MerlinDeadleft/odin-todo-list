@@ -16,8 +16,15 @@ class ProjectView extends ViewBase {
     /** @type{HTMLElement} */
     #projectSettingsButton;
 
+    /** @type{HTMLElement} */
+    #title;
+
     setViewData(project) {
         this.#projectModel = project;
+    }
+
+    updateTitle(titleContent) {
+        this.#title.textContent = titleContent;
     }
 
     render() {
@@ -43,9 +50,9 @@ class ProjectView extends ViewBase {
         const header = document.createElement("div");
         header.id = "project-view-header";
 
-        const title = document.createElement("h2");
-        title.textContent = this.#projectModel.title;
-        header.appendChild(title);
+        this.#title = document.createElement("h2");
+        this.#title.textContent = this.#projectModel.title;
+        header.appendChild(this.#title);
 
         this.#projectSettingsButton = document.createElement("button");
         this.#projectSettingsButton.classList.add("action-button", "rounded");

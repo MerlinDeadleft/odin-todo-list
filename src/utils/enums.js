@@ -18,7 +18,8 @@ const ButtonTypes = {
 
 const MessageType = {
     ADD_PROJECT: "add-project",
-    CHANGE_VIEW: "change-view"
+    CHANGE_VIEW: "change-view",
+    UPDATE_PROJECT_SETTINGS: "update-project-settings"
 }
 
 export { Priority, ViewTypes, ButtonTypes, MessageType }
