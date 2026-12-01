@@ -27,6 +27,7 @@ class MainViewController {
 
     #handleChangeView(viewType, data) {
         if(this.#currentController) {
+            this.#currentController.cleanUp();
             this.#mainViewContainer.replaceChildren();
         }
 
