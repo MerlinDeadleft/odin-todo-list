@@ -13,11 +13,13 @@ import { MainViewController } from "./controllers/mainViewController.js";
 import { AddProjectController } from "./controllers/modals/addProjectController.js";
 import { ProjectController } from "./controllers/projectController.js";
 import { ProjectSettingsController } from "./controllers/modals/projectSettingsController.js";
+import { AddTodoController } from "./controllers/modals/addTodoController.js";
 
 import { SidebarView } from "./views/sidebarView.js";
 import { AddProjectView } from "./views/modals/addProjectView.js";
 import { ProjectView } from "./views/projectView.js";
 import { ProjectSettingsView } from "./views/modals/projectSettingsView.js";
+import { AddTodoView } from "./views/modals/addTodoView.js";
 
 const container = new IocContainer();
 
@@ -34,10 +36,12 @@ container.registerSingleton(MainViewController);
 container.registerTransient(AddProjectController)
 container.registerTransient(ProjectController);
 container.registerTransient(ProjectSettingsController);
+container.registerTransient(AddTodoController);
 
 container.registerTransient(SidebarView);
 container.registerTransient(AddProjectView);
 container.registerTransient(ProjectView);
 container.registerTransient(ProjectSettingsView);
+container.registerTransient(AddTodoView);
 
 export { container }

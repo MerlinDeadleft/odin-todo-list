@@ -9,6 +9,7 @@ import { EventDispatcher } from "src/core/eventDispatcher.js";
 
 class ProjectView extends ViewBase {
     onProjectSettingsClicked = new EventDispatcher();
+    onAddTodoButtonClicked = new EventDispatcher();
 
     /** @type{Project} */
     #projectModel;
@@ -18,6 +19,9 @@ class ProjectView extends ViewBase {
 
     /** @type{HTMLElement} */
     #title;
+
+    /** @type{HTMLElement} */
+    #addTodoButton;
 
     setViewData(project) {
         this.#projectModel = project;
@@ -38,8 +42,8 @@ class ProjectView extends ViewBase {
         const todoContainer = this.#renderTodoContainer();
         container.append(todoContainer);
 
-        const addTodoButton = this.#renderAddTodoButton();
-        container.appendChild(addTodoButton);
+        this.#addTodoButton = this.#renderAddTodoButton();
+        container.appendChild(this.#addTodoButton);
 
         this.#bindEvents();
 
@@ -86,10 +90,15 @@ class ProjectView extends ViewBase {
 
     #bindEvents() {
         this.#projectSettingsButton.addEventListener("click", () => this.#handleProjectSettingsClicked())
+        this.#addTodoButton.addEventListener("click", () => this.#handleAddTodoButtonClicked());
     }
 
     #handleProjectSettingsClicked() {
         this.onProjectSettingsClicked.dispatchEvent();
+    }
+
+    #handleAddTodoButtonClicked() {
+        this.onAddTodoButtonClicked.dispatchEvent();
     }
 }
 

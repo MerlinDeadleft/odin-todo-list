@@ -5,6 +5,7 @@ import { ModalDialogService } from "src/services/modalDialogService.js";
 import { ProjectSettingsController } from "./modals/projectSettingsController.js";
 import { MessagingService } from "src/services/messagingService.js";
 import { MessageType } from "src/utils/enums.js";
+import { AddTodoController } from "./modals/addTodoController.js";
 
 class ProjectController extends ControllerBase {
     static dependencies = [ProjectView, ProjectsModel, ModalDialogService, MessagingService];
@@ -32,8 +33,10 @@ class ProjectController extends ControllerBase {
         this.#messagingService = messagingService;
 
         this.#currentProject = this.#projectsModel.getProjectById(projectId);
+        
         this.view.setViewData(this.#currentProject);
         this.view.onProjectSettingsClicked.addEventListener(() => this.#handleOnProjectSettingsClicked())
+        this.view.onAddTodoButtonClicked.addEventListener(() => this.#handleAddTodoButtonClicked());
 
         this.#unsubscribeUpdateProjectSettingsMessages = this.#messagingService.susbscribe(MessageType.UPDATE_PROJECT_SETTINGS, () => this.#handleProjectSettingsUpdated());
     }
@@ -44,6 +47,11 @@ class ProjectController extends ControllerBase {
 
     #handleOnProjectSettingsClicked() {
         this.#modalDialogService.showModal(ProjectSettingsController, "any", this.#currentProject.id);
+    }
+
+    #handleAddTodoButtonClicked() {
+        const projectIdTitleMap = this.#projectsModel.projects.map(x => ({ id: x.id, title: x.title }));
+        this.#modalDialogService.showModal(AddTodoController, "any", "", projectIdTitleMap);
     }
 
     #handleProjectSettingsUpdated() {
